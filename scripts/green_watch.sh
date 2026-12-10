@@ -6,7 +6,7 @@ while true; do
   echo "[$(date '+%F %T')] status=$ST" >> "$LOG"
   if [ "$ST" = "green" ]; then
     echo "[$(date '+%F %T')] GREEN! 跑延迟实测" >> "$LOG"
-    "${LITSEARCH_PY:-$HOME/embedding-env/bin/python}" - <<'PYEOF' >> "$LOG" 2>&1
+    "${LITSEARCH_PY:-$HOME/venv/bin/python}" - <<'PYEOF' >> "$LOG" 2>&1
 import time, statistics
 import numpy as np
 from qdrant_client import QdrantClient

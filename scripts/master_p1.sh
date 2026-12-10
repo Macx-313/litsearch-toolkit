@@ -37,5 +37,5 @@ GATE $LT/goldset/gold_queries_enc.npy
 
 # 建库 + 召回（host CPU）
 LOG "建库 + gold 召回 开始"
-"${LITSEARCH_PY:-$HOME/embedding-env/bin/python}" $LT/scripts/build_and_recall.py /lit/encoded/p1_neurocrit /lit/parsed/p1_neurocrit.jsonl /lit/goldset/gold_queries_enc 2>&1 | tee -a "$L"
+"${LITSEARCH_PY:-$HOME/venv/bin/python}" $LT/scripts/build_and_recall.py /lit/encoded/p1_neurocrit /lit/parsed/p1_neurocrit.jsonl /lit/goldset/gold_queries_enc 2>&1 | tee -a "$L"
 LOG "窗口 2 全部完成（p1_gold_recall.json 已落盘）"

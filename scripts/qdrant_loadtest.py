@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-Qdrant 量化矩阵负载测试（WB e2②：小集筛 8 组）
+Qdrant 量化矩阵负载测试（独立审查方 e2②：小集筛 8 组）
 对 P0 向量子集建临时 collection，测：建库/灌库耗时、p50 延迟、top-10 召回保持率（vs 暴力精确检索）
 用法: python3 qdrant_loadtest.py <vecs_prefix> [--n 10000]
 """

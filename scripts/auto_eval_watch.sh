@@ -6,7 +6,7 @@ while true; do
   echo "[$(date '+%F %T')] status=$ST" >> "$LOG"
   if [ "$ST" = "green" ]; then
     echo "[$(date '+%F %T')] GREEN -> run final eval" >> "$LOG"
-    "${LITSEARCH_PY:-$HOME/embedding-env/bin/python}" "$LT"/scripts/final_eval_v2.py >> "$LOG" 2>&1
+    "${LITSEARCH_PY:-$HOME/venv/bin/python}" "$LT"/scripts/final_eval_v2.py >> "$LOG" 2>&1
     echo "[$(date '+%F %T')] FINAL_EVAL_DONE rc=$?" >> "$LOG"
     exit 0
   fi

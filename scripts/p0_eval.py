@@ -7,7 +7,7 @@ P0 窗口评估套件（host python 运行，读容器产出的向量文件）�
 用法:
   python3 p0_eval.py cosine <bf16.npz> <fp8_prefix>
   python3 p0_eval.py medcpt <corpus.jsonl> <out_prefix>   # CPU 编码 1 万条
-依赖: numpy; medcpt 模式另需 sentence_transformers（embedding-env）
+依赖: numpy; medcpt 模式另需 sentence_transformers（venv）
 """
 import sys, os, json
 import numpy as np

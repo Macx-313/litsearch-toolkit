@@ -61,6 +61,6 @@ echo "[$(date '+%F %T')] medcpt DONE 标记确认" >> "$LOG"
 if ! check_preconditions >> "$LOG" 2>&1; then
   echo "[$(date '+%F %T')] !!三核验未过——不跑 recall" >> "$LOG"; exit 1
 fi
-HF_HUB_OFFLINE=1 "${LITSEARCH_PY:-$HOME/embedding-env/bin/python}" "$LT/scripts/medcpt_recall.py" >> "$LOG" 2>&1 \
+HF_HUB_OFFLINE=1 "${LITSEARCH_PY:-$HOME/venv/bin/python}" "$LT/scripts/medcpt_recall.py" >> "$LOG" 2>&1 \
   || { echo "[$(date '+%F %T')] !!medcpt recall 非零退出" >> "$LOG"; exit 1; }
 echo "[$(date '+%F %T')] N9_CHAIN_ALL_DONE" >> "$LOG"

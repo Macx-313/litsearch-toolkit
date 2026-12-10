@@ -1,6 +1,6 @@
 #!/bin/bash
 # B 段 GPU 窗口 runner v3 —— Step 0-5
-# v3 修复（WB 终验 H-1/H-7）：
+# v3 修复（独立审查方 终验 H-1/H-7）：
 #   H-1: 总结行"驱动项"动态拼装——只列真实触发项，不再硬编码三件套；中止路径写明具体断言
 #   H-7: 8001 health 等待上限 240s→900s；超时与健康失败分开报
 # 保留 v2 全部能力（RC 传导/C-4 溯源/巡检告警）
@@ -68,7 +68,7 @@ META_JSON=$(python3 - "$JOB" <<'PYEOF'
 import sys, json, hashlib, time, os, re, shutil
 job = sys.argv[1]
 entry = {"ts_start": time.strftime("%F %T"), "job": job,
-         "owner": os.environ.get("LITSEARCH_OWNER", "zcode")}
+         "owner": os.environ.get("LITSEARCH_OWNER", "runner")}
 m = re.search(r"(/\S+\.sh)", job)
 if m and os.path.exists(m.group(1)):
     js = m.group(1)

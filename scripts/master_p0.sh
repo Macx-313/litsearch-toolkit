@@ -43,11 +43,11 @@ LOG "S3 done: $(cat $LT/encoded/p0_10k_bf16_1card.report.json 2>/dev/null)"
 
 # S4: MedCPT 对照（host CPU，1 万条）
 LOG "S4 MedCPT 对照 开始"
-HF_HUB_OFFLINE=1 "${LITSEARCH_PY:-$HOME/embedding-env/bin/python}" $LT/scripts/p0_eval.py medcpt $LT/corpus/p0_10k.jsonl /lit/encoded/p0_10k_medcpt 2>&1 | tee -a "$L" | tail -2
+HF_HUB_OFFLINE=1 "${LITSEARCH_PY:-$HOME/venv/bin/python}" $LT/scripts/p0_eval.py medcpt $LT/corpus/p0_10k.jsonl /lit/encoded/p0_10k_medcpt 2>&1 | tee -a "$L" | tail -2
 GATE $LT/encoded/p0_10k_medcpt.npy
 
 # S5: Qdrant 量化矩阵（8 组 × 1 万条）
 LOG "S5 Qdrant 矩阵 开始"
-"${LITSEARCH_PY:-$HOME/embedding-env/bin/python}" $LT/scripts/qdrant_loadtest.py /lit/encoded/p0_100k_bf16 --n 10000 2>&1 | tee -a "$L"
+"${LITSEARCH_PY:-$HOME/venv/bin/python}" $LT/scripts/qdrant_loadtest.py /lit/encoded/p0_100k_bf16 --n 10000 2>&1 | tee -a "$L"
 
 LOG "窗口1全部完成（详见 logs/master_p0.log / p0_cosine.json / qdrant_loadtest.json / 各 report.json）"

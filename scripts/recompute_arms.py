@@ -3,7 +3,7 @@
 import json, math
 
 LT = f"{LT}/logs"
-VOID = "23000183"  # WB 回执 C-1：查询（"快速自行消退"）与目标文献（向脊髓腔再分布+PPS）语义错配，qrels 作废
+VOID = "23000183"  # 独立审查方回执 C-1：查询（"快速自行消退"）与目标文献（向脊髓腔再分布+PPS）语义错配，qrels 作废
 
 ARMS = {
     "dense_zh":  f"{LT}/p1_gold_recall.json",
@@ -42,6 +42,6 @@ for arm, spec in ARMS.items():
     out[arm] = row
     print(arm, json.dumps(row, ensure_ascii=False))
 
-json.dump({"void_entry": VOID, "void_reason": "qrels 标注错配（WB C-1）：查询描述主流消退现象，目标文献实为脊髓腔再分布+PPS；dense top-10 对该查询 10/10 语义正确", "arms_n21": out},
+json.dump({"void_entry": VOID, "void_reason": "qrels 标注错配（独立审查方 C-1）：查询描述主流消退现象，目标文献实为脊髓腔再分布+PPS；dense top-10 对该查询 10/10 语义正确", "arms_n21": out},
           open(f"{LT}/n9_arms_v2_n21.json", "w"), ensure_ascii=False, indent=1)
 print(f"saved -> {LT}/n9_arms_v2_n21.json")

@@ -2,7 +2,7 @@ import os
 #!/usr/bin/env python3
 # rerank_v2：C-2（hybrid 池 + bge，生产配置首次有数）+ N-6（qwen3r 预算对齐 2000 字符，同池同预算受控对照）
 # 判定规则 v2（2026-09-27 14:48 修订，合规事前修订：修订时 logs/rerank_v2_hybrid_pool.json 不存在、双臂均未出数。
-# 依据 WB 验收回执 M-1：规则 v1 的单点比值阈值（qwen3r@1 >= 95%*bge@1）在 n=22 统计上不可判定
+# 依据 独立审查方 验收回执 M-1：规则 v1 的单点比值阈值（qwen3r@1 >= 95%*bge@1）在 n=22 统计上不可判定
 # （Wilson 半宽 ±0.19-0.20 > 阈值本身），改为 McNemar 精确配对检验：
 #   p<0.05 且 qwen3r 方向更优 ⇒ qwen3r 入候选扩测；否则「证据不足：保留 bge 为默认精排器（未决，需扩样）」
 # 每臂结束即落盘（N-5）
@@ -112,7 +112,7 @@ d["preregistration_log"] = {
     "rule_v1": "qwen3r@1 >= 95%*bge@1（作废：n=22 不可判定，CI 半宽大于阈值）",
     "rule_v2": "McNemar 精确检验 p<0.05 且 qwen3r 方向更优 ⇒ 入候选；否则证据不足保留 bge（未决）",
     "amended_at": "2026-09-27 14:48", "amended_while": "双臂出数前，OUT 不存在（合规事前修订）",
-    "authority": "WB 验收回执 2026-09-27-1445 M-1"}
+    "authority": "独立审查方 验收回执 2026-09-27-1445 M-1"}
 d["_supersedes"] = "本件 qwen3r_aligned_hybridpool_en 取代 n9_rerank.json 中 INVALID_SUPERSEDED 的 qwen3r_* 两臂"
 json.dump(d, open(OUT, "w"), ensure_ascii=False, indent=1)
 print(f"[VERDICT] {verdict}", flush=True)

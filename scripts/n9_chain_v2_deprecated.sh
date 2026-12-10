@@ -42,6 +42,6 @@ P3=$(python3 -c "import numpy as np; v=np.load('$LT/goldset/medcpt_full.npy', mm
 [ "$P3" = "1" ] || { echo "[$(date '+%F %T')] !!核验3失败 npy 尾部为零" >> "$LOG"; exit 1; }
 echo "[$(date '+%F %T')] 三核验通过，跑 medcpt recall" >> "$LOG"
 
-HF_HUB_OFFLINE=1 "${LITSEARCH_PY:-$HOME/embedding-env/bin/python}" "$LT/scripts/medcpt_recall.py" >> "$LOG" 2>&1 \
+HF_HUB_OFFLINE=1 "${LITSEARCH_PY:-$HOME/venv/bin/python}" "$LT/scripts/medcpt_recall.py" >> "$LOG" 2>&1 \
   || { echo "[$(date '+%F %T')] !!medcpt recall 非零退出" >> "$LOG"; exit 1; }
 echo "[$(date '+%F %T')] N9_CHAIN_ALL_DONE" >> "$LOG"

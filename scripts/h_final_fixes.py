@@ -14,7 +14,7 @@ if fn7_old:
     d["_footnotes"].remove(fn7_old[0])
 d["_footnotes"].append("⑦ H-4 闭合：dense_en 与 medcpt_768d 同为英文+纯 dense，唯一主变量=模型。残余变量披露：8B 侧 ≤1000 token vs MedCPT 侧 ≤512 token（max_position_embeddings 硬限），差额约束约 18.5% 的文档（>2000 字符者）；量化索引差异 pq4 vs int8 ≤1pp（矩阵实测）。稳健性检查见 _robustness_short_docs")
 
-# H-11: 脚注⑧（WB 给定文本）
+# H-11: 脚注⑧（独立审查方 给定文本）
 d["_footnotes"].append("⑧ 各因素的真实贡献须用正确配对臂读取：隔离稀疏腿 = dense_en vs hybrid_en（@5 17 vs 17，p=1.000，不可区分）；隔离翻译前置 = dense_zh vs dense_en（@10 15 vs 18，p=0.250，不显著）；bge 精排增益 = hybrid_en vs bge_hybridpool_en（p=1.000）。本表唯一达统计显著的对照是 dense_en vs medcpt_768d（@1 p=0.039、@100 p=0.031）。dense_zh 与 hybrid_* 的相邻行含查询语言差异，不得据其差值为稀疏腿/翻译归因")
 
 # H-10: 定论改写（默认配置·不劣原则）

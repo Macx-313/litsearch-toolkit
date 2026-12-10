@@ -16,5 +16,5 @@ sudo docker run --rm --runtime=nvidia --shm-size 32g -e NVIDIA_VISIBLE_DEVICES=0
 GATE $LT/goldset/gold_queries_enc.npy
 
 LOG "2c 建库 + gold 召回 开始"
-"${LITSEARCH_PY:-$HOME/embedding-env/bin/python}" $LT/scripts/build_and_recall.py /lit/encoded/p1_neurocrit /lit/parsed/p1_neurocrit.jsonl /lit/goldset/gold_queries_enc 2>&1 | tee -a "$L"
+"${LITSEARCH_PY:-$HOME/venv/bin/python}" $LT/scripts/build_and_recall.py /lit/encoded/p1_neurocrit /lit/parsed/p1_neurocrit.jsonl /lit/goldset/gold_queries_enc 2>&1 | tee -a "$L"
 LOG "窗口 2c 完成"

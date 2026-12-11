@@ -8,7 +8,8 @@
 - 断点: --from-part N（片级粒度，重跑跳过已完成片）
 输入: encoded/titles_vecs/part_XXXX.npy(+.pmids.txt)（titles_encode_worker.py 产物）
      + parsed/titles_shards/shard_XXXX.jsonl（titles_shard.py 产物，payload 源）
-用法: python3 titles_build.py [--from-part N]
+用法: python3 titles_build.py [--from-part N] --yes
+      （--yes 必须显式给出：脚本会先删除同名 collection 再重建）
 2026-01 快照实测: 24 片 11,657,916 点，~4h（含优化）
 """
 import glob, json, os, sys, time
@@ -42,10 +43,17 @@ def main():
     row_counts = [sum(1 for _ in open(p.replace(".npy", ".pmids.txt"))) for p in parts]
     TOTAL = sum(row_counts)
     print(f"[build] {n_parts} parts, TOTAL={TOTAL:,}", flush=True)
+    if "--yes" not in sys.argv and "-f" not in sys.argv:
+        sys.exit(
+            f"[build] 拒绝执行：本脚本会先删除已存在的 collection '{COL}' 再重建。\n"
+            f"        请确认没有其他服务依赖该集合，确认后加 --yes 重跑。\n"
+            f"        用法：python3 titles_build.py [--from-part N] --yes"
+        )
     try:
         QD.delete_collection(COL)
-    except Exception:
-        pass
+        print(f"[build] 已删除旧 collection '{COL}'", flush=True)
+    except Exception as e:
+        print(f"[build] 无可删除的旧 collection（{type(e).__name__}）——直接新建", flush=True)
     QD.create_collection(
         COL,
         vectors_config=models.VectorParams(size=4096, distance=models.Distance.DOT,

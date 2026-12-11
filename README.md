@@ -152,9 +152,10 @@ python3 scripts/build_titles_offset.py
 
 Everything below is on ModelScope, with per-volume MD5 checksums:
 
-- **Main library, Option A — pre-built Qdrant index (~550GB, 11 volumes)**: `https://modelscope.cn/datasets/Macx313/litsearch-pubmed-full` — restore, point a Qdrant container at it, immediately searchable. Zero compute.
-- **Main library, Option B — raw fp32 vectors (~432GiB)**: same repo; run `build_p2.py` (~9h CPU), choose your own quantization/index params.
+- **Main library — pre-built Qdrant index (~550GB, 11 volumes)**: `https://modelscope.cn/datasets/Macx313/litsearch-pubmed-full` — restore, point a Qdrant container at it, immediately searchable. Zero compute.
 - **Titles library — pre-built Qdrant collection (~246GB, 5 volumes + pmids list)**: `https://modelscope.cn/datasets/Macx313/litsearch-pubmed-titles`
+
+The raw fp32 vectors are **not** distributed. The pre-built index above is the supported path; if you need a different quantization scheme or a different vector DB, re-encode from the PubMed baseline (Step 3, ~4.5 days on 2×GPU).
 
 Either way, you'll also need the text layer (titles/abstracts) for displaying search results — it is **not** distributed (publisher copyright); rebuild it from NLM:
 1. Download PubMed baseline from NLM (~51GB, freely available)

@@ -7,7 +7,8 @@
 
 ## 硬件要求
 - 编码阶段（自建全库才需要）：2× GPU（48GB+ 显存/卡），主库约 4.5 天 + 副库约 13 小时
-- 服务阶段：150GB+ RAM（量化索引 58GB + 页缓存），无 GPU 也可（CPU 编码 1-4s/查询）
+- 服务阶段内存（口径：x4 量化码 ~116GB 主库 + ~48GB 副库，文件映射 + 系统缓存驻留；实测 188GB 内存机进程稳态 RSS ~45 GiB）：**推荐 128GB+（仅主库）/ 192GB+（双库）**；低配（如 64GB）可跑但延迟升高
+- 无 GPU 也可检索（CPU 编码 1-4s/查询）
 - 磁盘：全库 ≥2TB NVMe；**只装副库入门 ~300GB 即可**（卷 246GB + 文本层）
 - 只装预建库（ModelScope 下载）全程零 GPU
 
@@ -25,6 +26,7 @@ PubMed baseline 是 NLM 官方免费数据（需署名、不得暗示 NLM 背书
 ## 副库（标题库）三种装法
 - **入门**：只装副库——ModelScope 下载 `Macx313/litsearch-pubmed-titles`（246GB，5 卷 tar + pmids 清单 + MD5），
   `cat pubmed_titles_qdrant.tar.part-* | tar -x -C <qdrant_storage>/collections/` 恢复，
+  ⚠️ **必须解到 `collections/` 下**——包内根目录是 `pubmed_titles/`，解到 storage 根目录会得到空库且**不报错**（实测踩过），
   再 `titles_prep.py extract --pmids-from pubmed_titles.pmids.txt` + `build_titles_offset.py` 建文本层（零 GPU）
 - **免编码双库**：主库预建索引（`Macx313/litsearch-pubmed-full`，550GB）+ 副库卷 + 两侧文本层
 - **从零自建**：`titles_prep.py all` → `titles_shard.py` → 双卡 `titles_encode_worker.py` → `titles_build.py` → `build_titles_offset.py`（详见 README）

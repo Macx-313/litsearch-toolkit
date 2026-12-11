@@ -27,7 +27,7 @@ Evaluation set: 31 known target papers (aSDH/sICH seeds), each described as 3 qu
 |---|---|
 | Corpus | 28,337,072 abstracts + 11,657,916 title-only = 39,994,988 (PubMed 2026-01 baseline, 100% of records) |
 | Model | Qwen3-Embedding-8B (Apache-2.0, 4096-dim) |
-| Index | Qdrant pq4 quantization + HNSW, ~58GB in RAM (pubmed_full) |
+| Index | Qdrant x4 product quantization + HNSW. Quantized codes: ~116GB (pubmed_full, disk-measured 114GB ≈ theory 28,337,072×4KB) + ~48GB (pubmed_titles, theory). always_ram keeps them file-backed and OS-cached; measured steady-state process RSS ~45 GiB on a 188GB host (mmap lazy-loading) |
 | Known-item recall@100 (in-corpus targets) | **28/28 = 100%** |
 | Known-item recall@100 (all 31 targets incl. 3 title-only) | **28/31 ≈ 90.3%** (the 3 title-only targets are covered by pubmed_titles) |
 | Known-item recall@100 after titles library added (dual-path, 16 seeds spanning both libs) | **16/16 = 100%** (verified by both HNSW index and brute-force exact scan) |
@@ -62,7 +62,8 @@ PubMed Baseline XML (51GB, NLM official)
 ## Quick Start (reproduce from scratch)
 
 ### Prerequisites
-- Linux server with 2× GPU (48GB+ VRAM each) for encoding, 150GB+ RAM for serving
+- Linux server with 2× GPU (48GB+ VRAM each) for encoding
+- Serving RAM (caliber: x4 quantized codes fully OS-cached): 128GB+ recommended for pubmed_full alone, 192GB+ for both libraries; lower-RAM hosts (e.g. 64GB) still work via mmap at higher latency
 - Docker (for vLLM encoding container)
 - Python 3.12+ with: `qdrant-client`, `fastembed`, `sentence-transformers`, `numpy`, `transformers`
 - Qdrant 1.19+ (Docker container, data on large NVMe)
@@ -107,11 +108,13 @@ bash litsearch.sh "your query here" 20 --exact
 **A. Starter: titles library only (~246GB download, zero GPU).** Download the pre-built Qdrant collection volumes from ModelScope (`Macx313/litsearch-pubmed-titles`), restore, build the text layer, query with `--exact`:
 ```bash
 cat pubmed_titles_qdrant.tar.part-* | tar -x -C /path/to/qdrant_storage/collections/
+# ⚠️ must extract under collections/ — the archive root is pubmed_titles/; extracting to the storage root
+# silently yields an empty collection (measured pitfall)
 python3 scripts/titles_prep.py extract --pmids-from pubmed_titles.pmids.txt   # text layer (needs NLM baseline)
 python3 scripts/build_titles_offset.py
 ```
 
-**B. Full dual-library, zero encoding.** Main library pre-built index (`Macx313/litsearch-pubmed-full`, ~550GB) + titles volumes above + both text layers. ~700GB disk, 64GB+ RAM.
+**B. Full dual-library, zero encoding.** Main library pre-built index (`Macx313/litsearch-pubmed-full`, ~550GB) + titles volumes above + both text layers. ~700GB disk; RAM per Prerequisites (192GB+ recommended, 64GB minimum at degraded latency).
 
 **C. Build the titles library yourself (after Step 4 of the main pipeline).**
 ```bash
@@ -166,6 +169,8 @@ Distributed under Apache-2.0 (same as the embedding model), consistent with the 
 - `docs/本地文献语义检索系统_整体规划_v1.3.md` — Full architecture & technology selection (with evidence)
 - `docs/本地文献语义检索系统_全案收尾报告_v1.md` — Final delivery report (all metrics + incident archive)
 - `eval/gold_queries_v93.tsv` — 93 evaluation queries (31 targets × 3 forms: Chinese / colloquial / English)
+- `eval/title_bruteforce_eval.json` — anchor for the 16/16 dual-path and G2 numbers (brute-force exact vs HNSW)
+- `eval/title_g2_ablation.json` — anchor for the 80% recall@10 title-query number (S2 enrichment ablation)
 
 ## License
 
